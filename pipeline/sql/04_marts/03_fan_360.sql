@@ -27,6 +27,13 @@ n AS (
            max(opt_in_date) AS newsletter_opt_in
     FROM fact_newsletter GROUP BY fan_id
 ),
+-- Sanity check on the matching: one person cannot hold two season tickets for the same
+-- match. When that happens, two different people were probably merged: flag for review.
+review AS (
+    SELECT DISTINCT fan_id FROM fact_ticket
+    WHERE ticket_type = 'season'
+    GROUP BY fan_id, match_date HAVING count(*) > 1
+),
 base AS (
     SELECT d.fan_id, d.fan_code, d.first_name, d.last_name, d.email, d.postcode, d.sources,
            coalesce(t.matches_attended, 0)         AS matches_attended,
@@ -41,11 +48,13 @@ base AS (
            coalesce(t.ticket_spend, 0) + coalesce(o.shop_spend, 0) AS total_value,
            greatest(t.last_match, o.last_order, n.newsletter_opt_in) AS last_interaction,
            coalesce(n.newsletter_status, 'not subscribed') AS newsletter_status,
-           n.open_rate
+           n.open_rate,
+           (r.fan_id IS NOT NULL)                  AS needs_review
     FROM dim_fan d
     LEFT JOIN t USING (fan_id)
     LEFT JOIN o USING (fan_id)
     LEFT JOIN n USING (fan_id)
+    LEFT JOIN review r USING (fan_id)
 )
 SELECT base.*,
        CASE

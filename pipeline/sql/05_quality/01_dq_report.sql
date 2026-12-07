@@ -1,7 +1,7 @@
 -- Data-quality report, written for a non-technical reader.
 -- One row per check: section, key, plain-English label, value, and what it means.
 CREATE TABLE dq_report (
-    sort_order  integer,
+    sort_order  numeric,
     section     text,
     metric      text,
     label       text,
@@ -79,6 +79,9 @@ UNION ALL SELECT 36, 'Matching', 'newsletter_matched', 'Newsletter contacts matc
        (SELECT round(100.0 * count(*) FILTER (WHERE cardinality(sources) > 1) / nullif(count(*), 0), 1)
         FROM dim_fan WHERE 'newsletter' = ANY (sources)), 'pct',
        'Share of newsletter contacts who also bought a ticket or a shop item.'
+UNION ALL SELECT 36.5, 'Matching', 'review_queue', 'Supporters flagged for review',
+       (SELECT count(*) FROM fan_360 WHERE needs_review), 'count',
+       'Two season tickets for the same match under one fan ID: probably two relatives merged by mistake. Sent to a person to check.'
 UNION ALL SELECT 37, 'Matching', 'eval_pair_precision', 'Matching accuracy (precision)',
        (SELECT 100 * value FROM identity_metrics WHERE metric = 'eval_pair_precision'), 'pct',
        'Checked against the answer key of the fictitious data: of the links made, how many are right.'

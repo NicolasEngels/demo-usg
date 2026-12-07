@@ -42,7 +42,9 @@ def _default(o):
 
 def _write(path: Path, payload) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, default=_default, ensure_ascii=False, separators=(",", ":")))
+    # allow_nan=False: a pandas NaN must never leak into the files (it is not valid JSON).
+    path.write_text(json.dumps(payload, default=_default, ensure_ascii=False,
+                               separators=(",", ":"), allow_nan=False))
 
 
 def _records(df: pd.DataFrame) -> list[dict]:
@@ -151,9 +153,19 @@ def fans(conn: psycopg.Connection) -> int:
     folder = OUT / "fans"
     shutil.rmtree(folder, ignore_errors=True)
     f360 = query_df(conn, "SELECT * FROM fan_360 ORDER BY fan_id")
-    index = [[r.fan_id, r.fan_code, f"{r.first_name or ''} {r.last_name or ''}".strip(),
-              r.email, r.postcode, r.segment] for r in f360.itertuples()]
-    _write(folder / "index.json", {"shards": N_SHARDS, "fans": index})
+    index = [[r["fan_id"], r["fan_code"], f"{r['first_name'] or ''} {r['last_name'] or ''}".strip(),
+              r["email"], r["postcode"], r["segment"]] for r in _records(f360)]
+    # Showcase profiles: found in all three tools and partly linked on name + postcode,
+    # typo matches (score < 100) first because they show the fuzzy matching at work.
+    examples = query_df(conn, """
+        SELECT f.fan_id
+        FROM fan_360 f
+        JOIN (SELECT fan_id, min(match_score) AS best_fuzzy FROM fan_source_link
+              WHERE match_method = 'fuzzy_name_postcode' GROUP BY fan_id) z USING (fan_id)
+        WHERE cardinality(f.sources) = 3 AND NOT f.needs_review
+        ORDER BY (z.best_fuzzy < 100) DESC, f.n_orders DESC, f.total_value DESC
+        LIMIT 5""")["fan_id"].tolist()
+    _write(folder / "index.json", {"shards": N_SHARDS, "examples": examples, "fans": index})
 
     ticket_cols = ["ticket_id", "match_date", "season", "opponent", "stand", "ticket_type", "price"]
     tickets = query_df(conn, f"""SELECT fan_id, {', '.join(ticket_cols)}
