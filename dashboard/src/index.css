@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+/* Club colours, read from the --color-* custom properties of rusg.brussels (theme CSS). */
+@theme {
+  --color-union-yellow: #FDD516;   /* --color-yellow */
+  --color-union-yellow-2: #FFEFB0; /* --color-yellow-2 */
+  --color-union-yellow-1: #FFF8E3; /* --color-yellow-1 */
+  --color-union-navy: #0B2D50;     /* --color-blue-125 */
+  --color-union-blue: #0674B0;     /* --color-blue */
+  --color-union-blue-3: #72B2D1;   /* --color-blue-3 */
+  --color-union-blue-2: #A7D0E2;   /* --color-blue-2 */
+  --color-union-blue-1: #DDEFF2;   /* --color-blue-1 */
+  --color-ink: #0B2D50;
+  --color-ink-muted: #4B5B6E;
+  --color-line: #E3E8EE;
+  --color-surface: #FFFFFF;
+  --color-canvas: #F6F7F9;
+
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "DM Serif Display", ui-serif, Georgia, serif;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body { @apply bg-canvas text-ink font-sans antialiased; }
+
+/* Yellow highlighter behind key numbers: yellow carries emphasis, navy stays the text colour. */
+.mark-yellow {
+  background: linear-gradient(transparent 55%, var(--color-union-yellow) 55%);
+  padding: 0 .15em;
+}
+.tabular { font-variant-numeric: tabular-nums; }

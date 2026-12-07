@@ -16,3 +16,6 @@ dashboard/dist/
 .DS_Store
 .idea/
 .vscode/
+*.tsbuildinfo
+
+# Local tooling
