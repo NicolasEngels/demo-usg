@@ -31,11 +31,12 @@ Tone: calm, concrete, business first. Speak about the club's problems, not about
 |---|---|---|
 | 1:30 | README architecture diagram | "Under the hood: Python and SQL, a pipeline that runs in 20 seconds and is fully tested. At Union I'd build the same thing on the club's stack: Fabric or Data Factory, Power BI, a daily schedule, GDPR consents built in." |
 | 1:45 | Back to the Opportunities page | "What it brings: a season-ticket campaign aimed at the right 1,000 people, a renewal call list ready in June, and numbers everyone in the club agrees on." |
-| 1:55 | End card: name, GitHub link, "Fictitious data · not affiliated with RUSG" | "Thanks for watching. I'd love to build the real one with you." |
+| 1:55 | End card: name · demo-usg-5pib.vercel.app · github.com/NicolasEngels/demo-usg · "Fictitious data · not affiliated with RUSG" | "Thanks for watching. I'd love to build the real one with you." |
 
 ---
 
 ### Recording checklist
-- Run `make demo` then `make dev`; browser at 1600×900, zoom 100 %, bookmarks bar hidden.
+- Record on the live site (https://demo-usg-5pib.vercel.app/) or locally with `make demo` then
+  `make dev`; browser at 1600×900, zoom 100 %, bookmarks bar hidden.
 - Open the example fan from the Fan profile page (it has a name + postcode match).
 - Record each section separately, cut in an editor; keep it under 2:00.
