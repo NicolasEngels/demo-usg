@@ -22,3 +22,5 @@ dashboard/dist/
 
 # Rendered videos (recreate with `make video`)
 docs/video/
+docs/.brief-build/
+docs/Fan360-brief.pdf
