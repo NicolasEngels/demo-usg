@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Generated data (recreated by `make demo`)
+data/raw/
+
+# Node
+node_modules/
+dashboard/dist/
+.vercel/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
