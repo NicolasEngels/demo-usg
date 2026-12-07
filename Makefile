@@ -1,10 +1,11 @@
-.PHONY: demo up down generate pipeline test dev build screenshots psql clean help
+.PHONY: demo up down generate pipeline test dev build screenshots video psql clean help
 
 help:
 	@echo "make demo         start Postgres, generate data, run the pipeline, export JSON"
 	@echo "make dev          run the dashboard locally (http://localhost:5173)"
 	@echo "make test         run the pytest suite"
 	@echo "make screenshots  capture the dashboard pages into docs/screenshots"
+	@echo "make video        record the 2-minute demo video into docs/video (macOS: say + ffmpeg)"
 	@echo "make psql         open a SQL shell on the demo database"
 	@echo "make down         stop Postgres"
 
@@ -39,6 +40,9 @@ build: dashboard/node_modules
 
 screenshots: build
 	cd dashboard && npx playwright install chromium && npm run screenshots
+
+video: build
+	cd dashboard && npx playwright install chromium && npm run video
 
 psql:
 	docker compose exec postgres psql -U fan360 -d fan360

@@ -1,5 +1,9 @@
 # Video script: Fan 360° in 2 minutes
 
+> `make video` renders an automated version of this plan (synthetic voice + captions, and a
+> captions-only version to record a real voice over). Its narration lives in
+> `dashboard/scripts/video.mjs`.
+
 Format: screen recording of the dashboard with voice-over, 1600×900, no music under the voice.
 Tone: calm, concrete, business first. Speak about the club's problems, not about the tech.
 

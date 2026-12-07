@@ -202,7 +202,8 @@ make test   # 38 pytest tests
 ```
 
 Other targets: `make psql` (SQL shell, try `SELECT * FROM fan_360 LIMIT 10`),
-`make screenshots`, `make down`, `make clean`.
+`make screenshots`, `make video` (records the 2-minute demo into `docs/video/` with
+Playwright, macOS `say` and ffmpeg), `make down`, `make clean`.
 
 **Deploy:** the dashboard is fully static. On Vercel, import the repository and set the
 *Root Directory* to `dashboard` (Vercel also detects the Python pipeline at the root: don't

@@ -19,3 +19,6 @@ dashboard/dist/
 *.tsbuildinfo
 
 # Local tooling
+
+# Rendered videos (recreate with `make video`)
+docs/video/
