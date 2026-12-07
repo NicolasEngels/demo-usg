@@ -6,7 +6,7 @@ help:
 	@echo "make test         run the pytest suite"
 	@echo "make screenshots  capture the dashboard pages into docs/screenshots"
 	@echo "make video        record the 2-minute demo video into docs/video (macOS: say + ffmpeg)"
-	@echo "make brief        2-page PDF for non-technical readers (docs/Fan360-brief.pdf)"
+	@echo "make brief        2-page PDF for non-technical readers (docs/Nicolas-Engels-Fan360.pdf)"
 	@echo "make psql         open a SQL shell on the demo database"
 	@echo "make down         stop Postgres"
 

@@ -11,7 +11,7 @@ const ROOT = fileURLToPath(new URL('../../', import.meta.url))
 const DATA = `${ROOT}dashboard/public/data/`
 const SHOTS = `${ROOT}docs/screenshots/`
 const TMP = `${ROOT}docs/.brief-build/`
-const OUT = `${ROOT}docs/Fan360-brief.pdf`
+const OUT = `${ROOT}docs/Nicolas-Engels-Fan360.pdf`
 
 const DEMO_URL = 'https://demo-usg-5pib.vercel.app/'
 const REPO_URL = 'https://github.com/NicolasEngels/demo-usg'
@@ -220,4 +220,4 @@ await page.setViewportSize({ width: 794, height: 1123 })
 const pages = page.locator('.page')
 for (let i = 0; i < await pages.count(); i++) await pages.nth(i).screenshot({ path: `${TMP}page-${i + 1}.png` })
 await browser.close()
-console.log(`✔ docs/Fan360-brief.pdf`)
+console.log(`✔ docs/Nicolas-Engels-Fan360.pdf`)
